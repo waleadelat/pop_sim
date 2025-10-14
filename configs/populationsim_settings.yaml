@@ -1,0 +1,54 @@
+# PopulationSim Configuration File
+# This file configures the PopulationSim population synthesis process
+
+# Input/Output
+input_table_list:
+  - households
+  - persons
+  - geo_cross_walk
+
+# Geography levels
+geographies: [TAZ, COUNTY]
+
+# Seed tables
+seed_geography: PUMA
+
+# Control tables
+control_variables:
+  hh_size:
+    - 1
+    - 2
+    - 3
+    - 4
+  income_segment:
+    - low
+    - med
+    - high
+  num_workers:
+    - 0
+    - 1
+    - 2
+    - 3
+
+# Algorithm settings
+algorithm: 
+  type: "ipf"  # Iterative Proportional Fitting
+  max_iterations: 1000
+  tolerance: 0.0001
+
+# Balancing
+balance_method: "multi_integerizer"
+
+# Output settings
+output_synthetic_households: True
+output_synthetic_persons: True
+
+# File paths
+input_pre_processor:
+  households_file: "data/seed/seed_households.csv"
+  persons_file: "data/seed/seed_persons.csv"
+
+control_file_name: "data/controls/taz_controls.csv"
+
+output_dir: "outputs/"
+
